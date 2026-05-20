@@ -176,7 +176,7 @@ public class drivingheechan0321 extends LinearOpMode {
                 shooter_down.setVelocity(0);
                 shooter_step = 0;
             }
-            follower.update();
+
 
 
             switch(currentMode){
@@ -185,6 +185,7 @@ public class drivingheechan0321 extends LinearOpMode {
                     mecanumDriveControl2();
 
                     if(gamepad2.dpad_up && !lastDU){
+                        follower.update();
                         Pose currentPose = follower.getPose();
                         goToScore = follower.pathBuilder()
                                 .addPath(new BezierLine(currentPose,scorePose1))
@@ -198,6 +199,7 @@ public class drivingheechan0321 extends LinearOpMode {
                     }
 
                     if(gamepad2.dpad_left && !lastDL){
+                        follower.update();
                         Pose currentPose = follower.getPose();
                         goToScore = follower.pathBuilder()
                                 .addPath(new BezierLine(currentPose,scorePose2))
@@ -211,6 +213,7 @@ public class drivingheechan0321 extends LinearOpMode {
                     }
 
                     if(gamepad2.dpad_right && !lastDR){
+                        follower.update();
                         Pose currentPose = follower.getPose();
                         goToScore = follower.pathBuilder()
                                 .addPath(new BezierLine(currentPose,scorePose3))
